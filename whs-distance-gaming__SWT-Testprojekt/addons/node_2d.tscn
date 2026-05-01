@@ -1,0 +1,153 @@
+[gd_scene load_steps=5 format=3 uid="uid://0uoshqskfypx"]
+
+[ext_resource type="Script" path="res://addons/Findmatch.gd" id="1_coa4g"]
+[ext_resource type="Script" path="res://addons/Ready.gd" id="1_jboky"]
+[ext_resource type="Script" path="res://addons/Main.gd" id="1_kh3eq"]
+[ext_resource type="PackedScene" uid="uid://8vfrvvwrnfl3" path="res://Bereitbildschirm.tscn" id="2_4hve2"]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(1262, 839)
+script = ExtResource("1_kh3eq")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1089.0
+offset_top = -797.0
+offset_right = -287.0
+offset_bottom = -234.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Ready" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jboky")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Control/Ready"]
+layout_mode = 0
+offset_right = 802.0
+offset_bottom = 563.0
+color = Color(0.674815, 0.674815, 0.674815, 1)
+
+[node name="Panel" type="Panel" parent="Control/Ready"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BereitJa" type="Button" parent="Control/Ready"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 432.0
+offset_right = 554.0
+offset_bottom = 542.0
+text = "Ja!"
+
+[node name="BereitNein" type="Button" parent="Control/Ready"]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 469.0
+offset_right = 789.0
+offset_bottom = 548.0
+text = "Nein :("
+
+[node name="BistDuBereit" type="RichTextLabel" parent="Control/Ready"]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 338.0
+offset_right = 542.0
+offset_bottom = 403.0
+text = "                    
+                     Bist du bereit?"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Ready"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 23.0
+offset_right = 780.0
+offset_bottom = 410.0
+
+[node name="Bereitbildschirm" parent="Control/Ready/VBoxContainer" instance=ExtResource("2_4hve2")]
+layout_mode = 2
+
+[node name="Findmatch" type="Control" parent="Control/Ready"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_coa4g")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Control/Ready/Findmatch"]
+layout_mode = 0
+offset_right = 802.0
+offset_bottom = 563.0
+color = Color(0.674815, 0.674815, 0.674815, 1)
+
+[node name="Panel" type="Panel" parent="Control/Ready/Findmatch"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="KnopfMatchMaking" type="Button" parent="Control/Ready/Findmatch"]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 348.0
+offset_right = 588.0
+offset_bottom = 505.0
+text = "Klick mich"
+
+[node name="Text" type="Label" parent="Control/Ready/Findmatch"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -93.5
+offset_right = 148.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Test" type="RichTextLabel" parent="Control/Ready"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 326.0
+offset_right = 204.0
+offset_bottom = 406.0
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+offset_left = -211.0
+offset_top = -553.0
+offset_right = 249.0
+offset_bottom = -216.0
+
+[connection signal="button_down" from="Control/Ready/BereitJa" to="Control/Ready" method="_on_bereit_ja_button_down"]
+[connection signal="button_down" from="Control/Ready/BereitNein" to="Control/Ready" method="_on_bereit_nein_button_down"]
+[connection signal="button_down" from="Control/Ready/Findmatch/KnopfMatchMaking" to="Control/Ready/Findmatch" method="_on_knopf_match_making_button_down"]

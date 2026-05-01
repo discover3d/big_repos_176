@@ -1,0 +1,102 @@
+[gd_scene load_steps=5 format=3 uid="uid://b020d6p3sabvp"]
+
+[ext_resource type="Script" path="res://Menüs/Skripte/loginskript.gd" id="1_dt012"]
+[ext_resource type="Texture2D" uid="uid://ckvs600147276" path="res://Menüs/Assets/Logo_final_white.png" id="1_jeut7"]
+[ext_resource type="Texture2D" uid="uid://etbi3as5h6t2" path="res://Menüs/Assets/Hintergrund.png" id="1_v4rlc"]
+[ext_resource type="Texture2D" uid="uid://dynrljohg0weo" path="res://Menüs/Assets/icons8-sichtbar-30.png" id="4_6r7kq"]
+
+[node name="Login" type="Node2D"]
+script = ExtResource("1_dt012")
+
+[node name="Hintergrund" type="Sprite2D" parent="."]
+position = Vector2(576, 325.5)
+scale = Vector2(2.28175, 1.98471)
+texture = ExtResource("1_v4rlc")
+
+[node name="LogoFinalWhite" type="Sprite2D" parent="."]
+position = Vector2(254.735, 101)
+scale = Vector2(0.130716, 0.126904)
+texture = ExtResource("1_jeut7")
+
+[node name="Nutzername" type="LineEdit" parent="."]
+offset_left = 512.0
+offset_top = 208.0
+offset_right = 923.0
+offset_bottom = 273.0
+placeholder_text = "Nutzernamen eingeben..."
+
+[node name="Passwort" type="LineEdit" parent="."]
+offset_left = 512.0
+offset_top = 336.0
+offset_right = 923.0
+offset_bottom = 401.0
+placeholder_text = "Passwort eingeben..."
+
+[node name="Debug Knopf" type="Button" parent="."]
+offset_left = 944.0
+offset_top = 32.0
+offset_right = 1112.0
+offset_bottom = 112.0
+text = "Debug Knopf"
+
+[node name="Nutzername2" type="RichTextLabel" parent="."]
+offset_left = 152.0
+offset_top = 208.0
+offset_right = 416.0
+offset_bottom = 273.0
+bbcode_enabled = true
+text = "[color=White][font_size=40]Nutzername[/font_size]"
+tab_size = 12
+
+[node name="Nutzername3" type="RichTextLabel" parent="."]
+offset_left = 152.0
+offset_top = 336.0
+offset_right = 416.0
+offset_bottom = 401.0
+bbcode_enabled = true
+text = "[color=White][font_size=40]Passwort[/font_size]"
+tab_size = 12
+
+[node name="Einlogen" type="Button" parent="."]
+offset_left = 168.0
+offset_top = 464.0
+offset_right = 424.0
+offset_bottom = 600.0
+text = "Einloggen"
+
+[node name="Weiterleiten Registrieren" type="Button" parent="."]
+offset_left = 712.0
+offset_top = 464.0
+offset_right = 968.0
+offset_bottom = 600.0
+text = "Hier registrieren"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 728.0
+offset_top = 416.0
+offset_right = 936.0
+offset_bottom = 464.0
+text = "Noch keinen Account?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fehlermeldung" type="Label" parent="."]
+offset_left = 448.0
+offset_top = 456.0
+offset_right = 688.0
+offset_bottom = 608.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PasswortSichtbarkeitKnopf" type="Button" parent="."]
+offset_left = 944.0
+offset_top = 336.0
+offset_right = 1008.0
+offset_bottom = 400.0
+icon = ExtResource("4_6r7kq")
+icon_alignment = 1
+
+[connection signal="button_down" from="Debug Knopf" to="." method="_on_debug_knopf_button_down"]
+[connection signal="button_down" from="Einlogen" to="." method="_on_einlogen_button_down"]
+[connection signal="button_down" from="Weiterleiten Registrieren" to="." method="_on_weiterleiten_registrieren_button_down"]
+[connection signal="button_down" from="PasswortSichtbarkeitKnopf" to="." method="_on_passwort_sichtbarkeit_knopf_button_down"]

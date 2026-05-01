@@ -1,0 +1,107 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnl2bad425hnq"]
+
+[ext_resource type="Script" path="res://Menüs/Skripte/registrierungskript.gd" id="1_e34xu"]
+[ext_resource type="Texture2D" uid="uid://etbi3as5h6t2" path="res://Menüs/Assets/Hintergrund.png" id="2_x1jsi"]
+[ext_resource type="Texture2D" uid="uid://ckvs600147276" path="res://Menüs/Assets/Logo_final_white.png" id="3_16osv"]
+
+[node name="Registrierung" type="Node2D"]
+script = ExtResource("1_e34xu")
+
+[node name="Hintergrund" type="Sprite2D" parent="."]
+position = Vector2(576, 325.5)
+scale = Vector2(2.28175, 1.98471)
+texture = ExtResource("2_x1jsi")
+
+[node name="LogoFinalWhite" type="Sprite2D" parent="."]
+position = Vector2(192.967, 80.9999)
+scale = Vector2(0.0958583, 0.0930628)
+texture = ExtResource("3_16osv")
+
+[node name="Nutzername" type="LineEdit" parent="."]
+offset_left = 648.0
+offset_top = 144.0
+offset_right = 1059.0
+offset_bottom = 209.0
+placeholder_text = "Nutzernamen eingeben..."
+
+[node name="Email" type="LineEdit" parent="."]
+offset_left = 648.0
+offset_top = 224.0
+offset_right = 1059.0
+offset_bottom = 289.0
+placeholder_text = "Ich bitte Sie hier Ihre Email einzugeben. Vielen Dank"
+
+[node name="Passwort" type="LineEdit" parent="."]
+offset_left = 648.0
+offset_top = 304.0
+offset_right = 1059.0
+offset_bottom = 369.0
+placeholder_text = "Passwort eingeben..."
+secret = true
+
+[node name="PasswortBestätigen" type="LineEdit" parent="."]
+offset_left = 648.0
+offset_top = 392.0
+offset_right = 1059.0
+offset_bottom = 457.0
+placeholder_text = "Passwort bestätigen..."
+secret = true
+
+[node name="Nutzernametext" type="RichTextLabel" parent="."]
+offset_left = 88.0
+offset_top = 144.0
+offset_right = 352.0
+offset_bottom = 209.0
+bbcode_enabled = true
+text = "[color=White][font_size=40]Nutzername[/font_size]"
+tab_size = 12
+
+[node name="Emailtext" type="RichTextLabel" parent="."]
+offset_left = 88.0
+offset_top = 224.0
+offset_right = 352.0
+offset_bottom = 289.0
+bbcode_enabled = true
+text = "[color=White][font_size=40]Email[/font_size]"
+tab_size = 12
+
+[node name="Passworttext" type="RichTextLabel" parent="."]
+offset_left = 88.0
+offset_top = 304.0
+offset_right = 352.0
+offset_bottom = 369.0
+bbcode_enabled = true
+text = "[color=White][font_size=40]Passwort[/font_size]"
+tab_size = 12
+
+[node name="Passwortbestätigentext" type="RichTextLabel" parent="."]
+offset_left = 88.0
+offset_top = 392.0
+offset_right = 528.0
+offset_bottom = 512.0
+bbcode_enabled = true
+text = "[color=White][font_size=40]Passwort wiederholen[/font_size]"
+tab_size = 12
+
+[node name="RegistrierenKnopf" type="Button" parent="."]
+offset_left = 448.0
+offset_top = 480.0
+offset_right = 704.0
+offset_bottom = 616.0
+text = "Registrieren..."
+
+[node name="Fehlermeldung" type="Label" parent="."]
+offset_left = 880.0
+offset_top = 480.0
+offset_right = 1120.0
+offset_bottom = 632.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fehleranzeige" type="RichTextLabel" parent="."]
+offset_left = 96.0
+offset_top = 488.0
+offset_right = 376.0
+offset_bottom = 600.0
+
+[connection signal="button_down" from="RegistrierenKnopf" to="." method="_on_registrieren_knopf_button_down"]

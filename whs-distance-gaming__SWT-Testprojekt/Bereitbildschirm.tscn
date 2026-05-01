@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://8vfrvvwrnfl3"]
+
+[ext_resource type="Script" path="res://Bereitbildschirm.gd" id="1_5nk7x"]
+
+[node name="Control" type="Control"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_5nk7x")
+
+[node name="Nutzername" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 137.0
+offset_bottom = 48.0
+
+[node name="Bereit" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 585.0
+offset_top = 1.0
+offset_right = 747.0
+offset_bottom = 59.0
+text = "Nicht Bereit"
+tab_size = 6
+visible_characters_behavior = 1

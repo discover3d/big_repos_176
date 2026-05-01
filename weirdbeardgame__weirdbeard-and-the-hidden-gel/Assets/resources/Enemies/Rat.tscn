@@ -1,0 +1,127 @@
+[gd_scene load_steps=22 format=3 uid="uid://dy00trcqorudr"]
+
+[ext_resource type="Script" path="res://Source/Enemy/Enemy.cs" id="1_rupad"]
+[ext_resource type="Texture2D" uid="uid://olrho45b17kq" path="res://Assets/resources/Sprites/Rat/Run_00.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cj1p7p126y55s" path="res://Assets/resources/Sprites/Rat/Run_07.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://d1jrus2pudykt" path="res://Assets/resources/Sprites/Rat/Run_04.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://mio6m6xq1wmv" path="res://Assets/resources/Sprites/Rat/Run_05.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dey3mtyry63vn" path="res://Assets/resources/Sprites/Rat/Run_09.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://36gk3ktke0di" path="res://Assets/resources/Sprites/Rat/Run_08.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://psmgevxorer7" path="res://Assets/resources/Sprites/Rat/Run_06.png" id="11"]
+[ext_resource type="Script" path="res://Source/StateMachine.cs" id="12"]
+[ext_resource type="Texture2D" uid="uid://chxpgmd8oyr25" path="res://Assets/resources/Sprites/Rat/Run_01.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://st3p2jardlsy" path="res://Assets/resources/Sprites/Rat/Run_03.png" id="14"]
+[ext_resource type="Script" path="res://Source/Enemy/EnemyStates/Patrol.cs" id="15_w2h3v"]
+[ext_resource type="Texture2D" uid="uid://b4jg3mn634c23" path="res://Assets/resources/Sprites/Rat/Run_11.png" id="16"]
+[ext_resource type="Script" path="res://Source/Enemy/EnemyStates/Attack.cs" id="16_n18co"]
+[ext_resource type="Texture2D" uid="uid://da1mcis1gamcr" path="res://Assets/resources/Sprites/Rat/Run_02.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://dee15uufror7k" path="res://Assets/resources/Sprites/Rat/Run_10.png" id="18"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(56, 63)
+
+[sub_resource type="Animation" id="Animation_nr8vv"]
+resource_name = "Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("4")]
+}
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("4")]
+}
+
+[sub_resource type="Animation" id="3"]
+resource_name = "Walk"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("4"), ExtResource("13"), ExtResource("17"), ExtResource("14"), ExtResource("7"), ExtResource("8"), ExtResource("11"), ExtResource("5"), ExtResource("10"), ExtResource("9"), ExtResource("18"), ExtResource("16")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gcm54"]
+_data = {
+"Idle": SubResource("Animation_nr8vv"),
+"RESET": SubResource("2"),
+"Walk": SubResource("3")
+}
+
+[node name="TestEnemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_rupad")
+MaxDetectDistance = 0.5
+DefaultGravity = 2000.0
+
+[node name="LineOfSight" type="RayCast2D" parent="."]
+position = Vector2(13, 5)
+target_position = Vector2(128, -1)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16.5)
+shape = SubResource("1")
+
+[node name="Enemy" type="Sprite2D" parent="."]
+position = Vector2(-0.5, 0)
+scale = Vector2(1.01563, 1)
+texture = ExtResource("4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_gcm54")
+}
+
+[node name="Right" type="RayCast2D" parent="."]
+position = Vector2(31, -7.15256e-07)
+rotation = -1.56333
+target_position = Vector2(-21.9994, 0.164257)
+
+[node name="Left" type="RayCast2D" parent="."]
+position = Vector2(-23, 0)
+rotation = 1.56873
+target_position = Vector2(23.9999, 0.0495911)
+
+[node name="StateSet" type="RichTextLabel" parent="."]
+offset_left = -28.0
+offset_top = -41.0
+offset_right = 25.0
+offset_bottom = -24.0
+text = "test"
+
+[node name="Patrol" type="Node" parent="."]
+script = ExtResource("15_w2h3v")
+StateName = "PATROL"
+
+[node name="Attack" type="Node" parent="."]
+script = ExtResource("16_n18co")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("12")

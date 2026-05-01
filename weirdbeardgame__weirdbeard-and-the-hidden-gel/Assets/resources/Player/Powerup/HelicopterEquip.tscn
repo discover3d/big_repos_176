@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjjvdhhjqdyp3"]
+
+[ext_resource type="Texture2D" uid="uid://dq7um5x6cgnu3" path="res://Assets/resources/Sprites/OIL.png" id="1"]
+[ext_resource type="Script" path="res://Source/Player/Powerup/PowerUpEquip.cs" id="2"]
+[ext_resource type="PackedScene" uid="uid://csauovejnlfdo" path="res://Assets/resources/Player/Powerup/HelicopterBeard.tscn" id="3"]
+
+[sub_resource type="CapsuleShape2D" id="1"]
+radius = 12.0
+height = 56.0
+
+[node name="Heli" type="Area2D"]
+collision_mask = 66
+script = ExtResource("2")
+toEquip = ExtResource("3")
+
+[node name="Oil" type="Sprite2D" parent="."]
+scale = Vector2(0.10654, 0.110811)
+texture = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")

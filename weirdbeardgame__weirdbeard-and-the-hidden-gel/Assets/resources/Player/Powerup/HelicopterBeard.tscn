@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://csauovejnlfdo"]
+
+[ext_resource type="Script" path="res://Source/Player/Powerup/HelicopterBeard.cs" id="1"]
+
+[node name="Helicopter" type="Node"]
+script = ExtResource("1")
+gravityPercent = 0.5
+Speed = 3.0
+StateName = "HELICOPTER"
+
+[node name="RegenTimer" type="Timer" parent="."]
